@@ -7,7 +7,6 @@
 //
 
 #import "AJSITunesResult.h"
-#import <ISO8601DateFormatter/ISO8601DateFormatter.h>
 
 NSString *const AJSITunesMediaTypeAll = @"all";
 NSString *const AJSITunesMediaTypeMusic = @"music";
@@ -75,9 +74,9 @@ NSString *const AJSITunesAttributeTvSeasonTerm = @"tvSeasonTerm";
 
 @implementation AJSITunesResult
 
-+ (ISO8601DateFormatter *)dateFormatter
++ (NSISO8601DateFormatter *)dateFormatter
 {
-    ISO8601DateFormatter *formatter = [[ISO8601DateFormatter alloc] init];
+    NSISO8601DateFormatter *formatter = [[NSISO8601DateFormatter alloc] init];
     return formatter;
 }
 

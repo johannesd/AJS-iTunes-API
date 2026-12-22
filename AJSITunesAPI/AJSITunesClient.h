@@ -6,7 +6,8 @@
 //  Copyright (c) 2013 Rocket Town Ltd. All rights reserved.
 //
 
-#import "AFHTTPSessionManager.h"
+#import <UIKit/UIKit.h>
+#import <AFNetworking/AFHTTPSessionManager.h>
 
 typedef void (^AJSITunesCompletionBlock)(NSArray *results, NSError *error);
 

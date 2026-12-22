@@ -1,0 +1,4 @@
+module AJSITunesAPI {
+    umbrella "AJSITunesAPI"
+    export *
+}

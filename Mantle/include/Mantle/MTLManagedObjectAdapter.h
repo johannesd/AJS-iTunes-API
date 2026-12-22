@@ -1,0 +1,1 @@
+../../MTLManagedObjectAdapter.h
