@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "Mantle", targets: ["Mantle"])
     ],
     dependencies: [
-        .package(url: "https://github.com/johannesd/AFNetworking.git", .upToNextMinor(from: "2.7.1"))
+        .package(url: "https://github.com/johannesd/AFNetworking.git", .upToNextMinor(from: "2.7.2"))
     ],
     targets: [
         .target(
@@ -21,14 +21,22 @@ let package = Package(
             ],
             path: "AJSITunesAPI",
             publicHeadersPath: "include",
-            cSettings: [.headerSearchPath("include/AJSITunesAPI")]
+            cSettings: [
+                .headerSearchPath("include/AJSITunesAPI"),
+                // A failed assertion must not crash a released app
+                .define("NS_BLOCK_ASSERTIONS", to: "1", .when(configuration: .release))
+            ]
         ),
         .target(
             name: "Mantle",
             path: "Mantle",
             exclude: ["LICENSE.md"],
             publicHeadersPath: "include",
-            cSettings: [.headerSearchPath("include/Mantle")]
+            cSettings: [
+                .headerSearchPath("include/Mantle"),
+                // A failed assertion must not crash a released app
+                .define("NS_BLOCK_ASSERTIONS", to: "1", .when(configuration: .release))
+            ]
         )
     ]
 )
